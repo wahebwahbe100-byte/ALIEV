@@ -74,6 +74,117 @@
   <meta name="twitter:description" content="Kontaktieren Sie ALIEV Logistics &amp; Services aus Frankfurt am Main zu Transport, Umzug und Gebäudereinigung. Telefon: 0176 81103416.">
   <meta name="twitter:image" content="https://alievservices.de/assets/hero-umzug-elegant.webp">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://alievservices.de/#unternehmen","name":"ALIEV Logistics & Services","legalName":"Ali Aliev","url":"https://alievservices.de/","logo":"https://alievservices.de/assets/aliev-logo-2026.png","image":"https://alievservices.de/assets/hero-umzug-elegant.webp","email":"info@alievservices.de","telephone":"+49 176 81103416","address":{"@type":"PostalAddress","streetAddress":"Pferdskopfweg 15","postalCode":"65931","addressLocality":"Frankfurt am Main","addressRegion":"Hessen","addressCountry":"DE"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Leistungen","itemListElement":[{"@type":"OfferCatalog","name":"Transport und Umzug","url":"https://alievservices.de/transport.html"},{"@type":"OfferCatalog","name":"Gebäudereinigung","url":"https://alievservices.de/gebaeudereinigung.html"}]},"alternateName":["Aliev Logistics","ALIEV"]},{"@type":"WebSite","@id":"https://alievservices.de/#website","url":"https://alievservices.de/","name":"ALIEV Logistics & Services","inLanguage":"de-DE","publisher":{"@id":"https://alievservices.de/#unternehmen"},"alternateName":["Aliev Logistics","ALIEV"]},{"@type":"ContactPage","@id":"https://alievservices.de/kontakt.html#webpage","url":"https://alievservices.de/kontakt.html","name":"Kontakt & Angebot anfragen | ALIEV Frankfurt","description":"Kontaktieren Sie ALIEV Logistics & Services aus Frankfurt am Main zu Transport, Umzug und Gebäudereinigung. Telefon: 0176 81103416.","inLanguage":"de-DE","isPartOf":{"@id":"https://alievservices.de/#website"},"publisher":{"@id":"https://alievservices.de/#unternehmen"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://alievservices.de/assets/hero-umzug-elegant.webp"},"breadcrumb":{"@id":"https://alievservices.de/kontakt.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://alievservices.de/kontakt.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://alievservices.de/"},{"@type":"ListItem","position":2,"name":"Kontakt","item":"https://alievservices.de/kontakt.html"}]}]}</script>
+
+  <!-- Kontakt: desktop layout and fixed-header anchor clearance. -->
+  <style id="aliev-contact-desktop-fix">
+    @media (min-width: 981px) {
+      body.page-contact #kontakt {
+        scroll-margin-top: var(--aliev-contact-header-height, 96px) !important;
+        padding-block: clamp(64px, 5vw, 88px) !important;
+      }
+      body.page-contact #kontakt > .contact-layout {
+        box-sizing: border-box;
+        width: min(calc(100% - 96px), 1280px) !important;
+        max-width: 1280px !important;
+        margin-inline: auto !important;
+        padding: 0 !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.65fr) !important;
+        align-items: start !important;
+        gap: clamp(40px, 5vw, 88px) !important;
+      }
+      body.page-contact #kontakt .contact-copy,
+      body.page-contact #kontakt .inquiry-form {
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body.page-contact #kontakt .contact-copy .eyebrow { margin: 0 0 18px; }
+      body.page-contact #kontakt #contact-title {
+        font-size: clamp(32px, 3.2vw, 52px);
+        line-height: 1.12;
+        margin: 0 0 24px;
+      }
+      body.page-contact #kontakt .contact-copy > p:not(.eyebrow) {
+        font-size: 15px;
+        line-height: 1.75;
+        margin: 0;
+      }
+      body.page-contact #kontakt .contact-promise { margin-top: 40px; }
+      body.page-contact #kontakt .inquiry-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+      body.page-contact #kontakt .form-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 0;
+      }
+      body.page-contact #kontakt .form-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+        margin: 0 !important;
+      }
+      body.page-contact #kontakt .inquiry-form > label,
+      body.page-contact #kontakt .form-row > label {
+        display: block;
+        min-width: 0;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      body.page-contact #kontakt .form-row input,
+      body.page-contact #kontakt .form-row select,
+      body.page-contact #kontakt .inquiry-form textarea {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 50px;
+        font-size: 14px;
+      }
+      body.page-contact #kontakt .form-row input,
+      body.page-contact #kontakt .select-wrap,
+      body.page-contact #kontakt .inquiry-form textarea {
+        margin-top: 8px;
+      }
+      body.page-contact #kontakt .select-wrap { display: block; min-width: 0; }
+      body.page-contact #kontakt .select-wrap select { margin: 0; }
+      body.page-contact #kontakt .inquiry-form textarea {
+        min-height: 116px;
+        resize: vertical;
+      }
+      body.page-contact #kontakt .form-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 24px;
+        margin: 0;
+      }
+      body.page-contact #kontakt .form-bottom .checkbox-label {
+        flex: 1 1 250px;
+        min-width: 0;
+        font-size: 13px;
+      }
+      body.page-contact #kontakt .form-bottom > .button {
+        min-height: 52px;
+        margin-left: auto;
+        flex: 0 0 auto;
+      }
+      body.page-contact #kontakt .form-note {
+        margin: 0;
+        line-height: 1.6;
+        font-size: 12px;
+      }
+    }
+  </style>
 </head>
 <body class="page-contact">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -213,6 +324,56 @@
   window.addEventListener('pageshow', event => {
     if (event.persisted) setOpen(false);
   });
+})();
+</script>
+
+<script id="aliev-contact-anchor-fix">
+(() => {
+  'use strict';
+  const header = document.querySelector('.site-header');
+  const target = document.getElementById('kontakt');
+  if (!header || !target) return;
+  const desktop = window.matchMedia('(min-width: 981px)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const headerOffset = () => {
+    const position = getComputedStyle(header).position;
+    return (position === 'fixed' || position === 'sticky')
+      ? Math.ceil(header.getBoundingClientRect().height + Math.max(0, parseFloat(getComputedStyle(header).top) || 0))
+      : 0;
+  };
+  const updateOffset = () => {
+    document.documentElement.style.setProperty('--aliev-contact-header-height', `${headerOffset()}px`);
+  };
+  const alignContact = (smooth = false) => {
+    if (!desktop.matches) return;
+    updateOffset();
+    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerOffset());
+    window.scrollTo({ top, behavior: smooth && !reduced.matches ? 'smooth' : 'instant' });
+  };
+  updateOffset();
+  if ('ResizeObserver' in window) new ResizeObserver(updateOffset).observe(header);
+  window.addEventListener('resize', updateOffset, { passive: true });
+  // Correct direct links, including links from other pages, after layout is ready.
+  const alignOnEntry = () => {
+    if (location.hash === '#kontakt' && desktop.matches) {
+      requestAnimationFrame(() => requestAnimationFrame(() => alignContact(false)));
+    }
+  };
+  if (document.readyState === 'complete') alignOnEntry();
+  else window.addEventListener('load', alignOnEntry, { once: true });
+  // Use the real header height rather than any hard-coded offset in older scripts.
+  document.addEventListener('click', event => {
+    if (!desktop.matches || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || url.hash !== '#kontakt') return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (location.hash !== '#kontakt') history.pushState(null, '', '#kontakt');
+    alignContact(true);
+  }, true);
+  window.addEventListener('hashchange', alignOnEntry);
 })();
 </script>
 </body>
