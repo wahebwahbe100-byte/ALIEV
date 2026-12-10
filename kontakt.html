@@ -79,8 +79,11 @@
   <style id="aliev-contact-desktop-fix">
     @media (min-width: 981px) {
       body.page-contact #kontakt {
-        scroll-margin-top: var(--aliev-contact-header-height, 96px) !important;
-        padding-block: clamp(64px, 5vw, 88px) !important;
+        scroll-margin-top: calc(var(--aliev-contact-header-height, 96px) + 12px) !important;
+        padding-block: clamp(36px, 4vw, 72px) !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
       }
       body.page-contact #kontakt > .contact-layout {
         box-sizing: border-box;
@@ -91,6 +94,9 @@
         display: grid !important;
         grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.65fr) !important;
         align-items: start !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
         gap: clamp(40px, 5vw, 88px) !important;
       }
       body.page-contact #kontakt .contact-copy,
@@ -183,6 +189,29 @@
         line-height: 1.6;
         font-size: 12px;
       }
+      body.page-contact #main {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+    }
+    /* Keep the complete form comfortable on short desktop/laptop screens. */
+    @media (min-width: 981px) and (max-height: 780px) {
+      body.page-contact #kontakt { padding-block: clamp(20px, 3vh, 30px) !important; }
+      body.page-contact #kontakt .inquiry-form { gap: 12px !important; }
+      body.page-contact #kontakt .form-row { gap: 12px 20px !important; }
+      body.page-contact #kontakt .form-row input,
+      body.page-contact #kontakt .form-row select { min-height: 42px !important; height: 42px !important; padding-block: 8px !important; }
+      body.page-contact #kontakt .form-row input,
+      body.page-contact #kontakt .select-wrap,
+      body.page-contact #kontakt .inquiry-form textarea { margin-top: 5px !important; }
+      body.page-contact #kontakt .select-wrap select { margin-top: 0 !important; }
+      body.page-contact #kontakt .inquiry-form textarea { min-height: 78px !important; height: 78px; padding-block: 10px !important; }
+      body.page-contact #kontakt .form-bottom { gap: 10px 20px !important; }
+      body.page-contact #kontakt .form-bottom > .button { min-height: 44px !important; padding-block: 10px !important; }
+      body.page-contact #kontakt .contact-copy .eyebrow { margin-bottom: 12px; }
+      body.page-contact #kontakt #contact-title { margin-bottom: 16px; }
+      body.page-contact #kontakt .contact-promise { margin-top: 24px; }
     }
   </style>
 </head>
@@ -335,41 +364,55 @@
   if (!header || !target) return;
   const desktop = window.matchMedia('(min-width: 981px)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  // Reserve the header's full height even when the shared navigation changes
+  // its position or becomes sticky only after scrolling.
   const headerOffset = () => {
-    const position = getComputedStyle(header).position;
-    return (position === 'fixed' || position === 'sticky')
-      ? Math.ceil(header.getBoundingClientRect().height + Math.max(0, parseFloat(getComputedStyle(header).top) || 0))
-      : 0;
+    const rect = header.getBoundingClientRect();
+    const top = Math.max(0, parseFloat(getComputedStyle(header).top) || 0);
+    return Math.ceil(Math.max(rect.height + top, rect.bottom <= innerHeight / 2 ? rect.bottom : 0));
   };
-  const updateOffset = () => {
-    document.documentElement.style.setProperty('--aliev-contact-header-height', `${headerOffset()}px`);
-  };
+  const updateOffset = () => root.style.setProperty('--aliev-contact-header-height', `${headerOffset()}px`);
   const alignContact = (smooth = false) => {
     if (!desktop.matches) return;
     updateOffset();
-    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerOffset());
+    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerOffset() - 12);
     window.scrollTo({ top, behavior: smooth && !reduced.matches ? 'smooth' : 'instant' });
   };
   updateOffset();
   if ('ResizeObserver' in window) new ResizeObserver(updateOffset).observe(header);
   window.addEventListener('resize', updateOffset, { passive: true });
-  // Correct direct links, including links from other pages, after layout is ready.
+
+  // Direct links: correct native anchor positioning after deferred scripts,
+  // fonts and shared navigation have settled. Never fight manual scrolling.
+  let entryVersion = 0;
+  const cancelEntry = () => { entryVersion++; };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type => {
+    window.addEventListener(type, cancelEntry, { capture: true, passive: true });
+  });
   const alignOnEntry = () => {
-    if (location.hash === '#kontakt' && desktop.matches) {
-      requestAnimationFrame(() => requestAnimationFrame(() => alignContact(false)));
-    }
+    if (location.hash !== '#kontakt' || !desktop.matches) return;
+    const version = ++entryVersion;
+    const correct = () => {
+      if (version === entryVersion && location.hash === '#kontakt' && desktop.matches) alignContact(false);
+    };
+    requestAnimationFrame(() => requestAnimationFrame(correct));
+    [120, 350, 700].forEach(delay => setTimeout(correct, delay));
   };
   if (document.readyState === 'complete') alignOnEntry();
   else window.addEventListener('load', alignOnEntry, { once: true });
-  // Use the real header height rather than any hard-coded offset in older scripts.
-  document.addEventListener('click', event => {
+
+  // Capture before the older shared smooth-scroll handlers can move the page
+  // a second time and hide its first row underneath the fixed navigation.
+  window.addEventListener('click', event => {
     if (!desktop.matches || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest('a[href]');
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || url.hash !== '#kontakt') return;
     event.preventDefault();
-    event.stopPropagation();
+    event.stopImmediatePropagation();
+    cancelEntry();
     if (location.hash !== '#kontakt') history.pushState(null, '', '#kontakt');
     alignContact(true);
   }, true);
